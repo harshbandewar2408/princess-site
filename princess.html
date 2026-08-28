@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Princess ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 182, 193, 0.6);
+      filter: blur(100px);
+      border-radius: 50%;
+      top: 10%;
+      left: 10%;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 28px;
+      padding: 40px 30px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #8b1e3f;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    p.subtitle {
+      color: #5a2a3a;
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 80px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s;
+      outline: none;
+    }
+
+    #yes-btn {
+      background: linear-gradient(45deg, #ff4b72, #ff758c);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 75, 114, 0.4);
+      transform-origin: center;
+    }
+
+    #yes-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 25px rgba(255, 75, 114, 0.6);
+    }
+
+    #no-btn {
+      background: rgba(255, 255, 255, 0.8);
+      color: #666;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .emoji-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 2rem;
+      animation: floatUp 3s forwards cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-250px) scale(1.5) rotate(20deg);
+      }
+    }
+
+    #celebration-card {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .poem-box {
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 4px solid #ff4b72;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0 30px 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #4a1222;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: center;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+      transform: scale(1.05);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 300;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: #333;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+      z-index: 10;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .prev-btn { left: 12px; }
+    .next-btn { right: 12px; }
+
+    .dots-container {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(139, 30, 63, 0.3);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .dot.active {
+      background: #ff4b72;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROPOSAL CARD -->
+  <div class="container" id="proposal-card">
+    <h1>Hey Princess will you marry me  ✨</h1>
+    <p class="subtitle">Every moment with you feels like a dream. Will you make me the happiest person alive and be my forever?</p>
+    
+    <div class="btn-group">
+      <button id="yes-btn" onclick="acceptProposal()">Yes! 💖</button>
+      <button id="no-btn" onclick="rejectProposal()">No 😢</button>
+    </div>
+  </div>
+
+  <!-- CELEBRATION CARD -->
+  <div class="container" id="celebration-card">
+    <h1>You Said YES! 🎉🥰</h1>
+    <p class="subtitle">My heart is complete. Forever with you, my Princess Aradhana!</p>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container">
+      <div class="slide active">
+        <img src="C:\Users\ASUS\OneDrive\Documents\jaan\New folder\photo1.jpg.jpeg" data-base="photo1" data-idx="0" onerror="handleImgError(this)" alt="Aradhana">
+        <div class="slide-caption">Lighting up every night with your smile ✨</div>
+      </div>
+      <div class="slide">
+        <img src="C:\Users\ASUS\OneDrive\Documents\jaan\New folder\photo2.jpg.jpeg" data-base="photo2" data-idx="0" onerror="handleImgError(this)" alt="Aradhana Selfie">
+        <div class="slide-caption">The sweetest face in the whole world 💖</div>
+      </div>
+      <div class="slide">
+        <img src="C:\Users\ASUS\OneDrive\Documents\jaan\New folder\photo3.jpg.jpeg" data-base="photo3" data-idx="0" onerror="handleImgError(this)" alt="Aradhana Blue Dress">
+        <div class="slide-caption">Brightening every frame effortlessly 🌸</div>
+      </div>
+      <div class="slide">
+        <img src="C:\Users\ASUS\OneDrive\Documents\jaan\New folder\photo4.jpg.jpeg" data-base="photo4" data-idx="0" onerror="handleImgError(this)" alt="Aradhana Traditional">
+        <div class="slide-caption">Elegance and grace personified 👑</div>
+      </div>
+      <div class="slide">
+        <img src="C:\Users\ASUS\OneDrive\Documents\jaan\New folder\photo5.jpg.jpeg" data-base="photo5" data-idx="0" onerror="handleImgError(this)" alt="Aradhana Train Station">
+        <div class="slide-caption">My favorite companion on every journey 🚆❤️</div>
+      </div>
+
+      <button class="nav-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+      <button class="nav-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="dots-container">
+      <span class="dot active" onclick="setSlide(0)"></span>
+      <span class="dot" onclick="setSlide(1)"></span>
+      <span class="dot" onclick="setSlide(2)"></span>
+      <span class="dot" onclick="setSlide(3)"></span>
+      <span class="dot" onclick="setSlide(4)"></span>
+    </div>
+
+    <!-- Poetry -->
+    <div class="poem-box">
+      In every smile, a standard set so high,<br>
+      A glow that lights up every passing eye.<br>
+      Aradhana, my Princess, bright and true,<br>
+      My favorite story always starts with you.<br><br>
+      Through every journey, every simple day,<br>
+      You steal my heart in every single way.<br>
+      Here is my promise, constant, warm, and clear:<br>
+      To hold your hand and love you year by year. 💖
+    </div>
+  </div>
+
+  <script>
+    // Handles hidden extensions automatically (e.g. photo1.jpg.jpg or photo1.jpg.jpeg)
+    function handleImgError(img) {
+      const base = img.getAttribute('data-base');
+      const candidates = [
+        base + '.jpg',
+        base + '.jpeg',
+        base + '.png',
+        base + '.jpg.jpg',
+        base + '.jpg.jpeg',
+        base + '.jpg.png',
+        base
+      ];
+      let idx = parseInt(img.getAttribute('data-idx') || '0') + 1;
+      if (idx < candidates.length) {
+        img.setAttribute('data-idx', idx);
+        img.src = candidates[idx];
+      }
+    }
+
+    let yesScale = 1;
+    const noTexts = [
+      "Are you sure, Princess?",
+      "Think again! 🥺",
+      "Look at that smile above!",
+      "You can't click this! 😜",
+      "Just hit YES already! ❤️"
+    ];
+    let noClickCount = 0;
+
+    function rejectProposal() {
+      yesScale += 0.35;
+      const yesBtn = document.getElementById("yes-btn");
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const noBtn = document.getElementById("no-btn");
+      noBtn.innerText = noTexts[Math.min(noClickCount, noTexts.length - 1)];
+      noClickCount++;
+
+      const sadEmojis = ['😢', '💔', '😭', '🥺', '🌧️'];
+      for (let i = 0; i < 6; i++) {
+        spawnEmoji(sadEmojis[Math.floor(Math.random() * sadEmojis.length)]);
+      }
+    }
+
+    function acceptProposal() {
+      document.getElementById("proposal-card").style.display = "none";
+      document.getElementById("celebration-card").style.display = "block";
+
+      const happyEmojis = ['😘', '💋', '🥰', '💖', '🌹', '✨', '👑', '🎉'];
+      let count = 0;
+      const interval = setInterval(() => {
+        spawnEmoji(happyEmojis[Math.floor(Math.random() * happyEmojis.length)]);
+        count++;
+        if (count > 40) clearInterval(interval);
+      }, 100);
+    }
+
+    function spawnEmoji(emojiSymbol) {
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji-particle';
+      emoji.innerText = emojiSymbol;
+      
+      emoji.style.left = Math.random() * 90 + 5 + 'vw';
+      emoji.style.top = Math.random() * 20 + 70 + 'vh';
+      
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 3000);
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        dots[i].classList.remove('active');
+      });
+      
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function changeSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    function setSlide(index) {
+      showSlide(index);
+    }
+
+    setInterval(() => {
+      if (document.getElementById("celebration-card").style.display === "block") {
+        changeSlide(1);
+      }
+    }, 4000);
+  </script>
+</body>
+</html>
